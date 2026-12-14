@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STP Feed Value</title>
+<meta name="description" content="Feed cost per kg of shrimp and the profit left in your pond: STP Aquaculture farm calculator.">
+<meta name="theme-color" content="#183777">
+<script>/* web manifest only on the web: from a folder (file://) Chrome blocks it */if(/^https?:$/.test(location.protocol)){var m=document.createElement("link");m.rel="manifest";m.href="manifest.webmanifest";document.head.appendChild(m)}</script>
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bag" viewBox="0 0 48 60"><path d="M8 8h32l4 46H4z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 8q16 6 32 0M12 4h24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><g fill="currentColor"><circle cx="18" cy="34" r="2.4"/><circle cx="26" cy="40" r="2.4"/><circle cx="31" cy="31" r="2.4"/><circle cx="22" cy="44" r="2.4"/></g></symbol>
+<symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.5l2.6 2.6L14.2 7.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/></g><circle cx="16" cy="9" r="1.8" fill="currentColor"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/></g></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+<symbol id="i-pond" viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="6" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.5"/><path d="M10 22q4-4 8 0t8 0 8 0 6 0M10 30q4-4 8 0t8 0 8 0 6 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="i-shrimp" viewBox="0 0 48 48"><path d="M38 12c-12-4-26 2-28 14-1 8 5 12 11 11l4-1-2-5c-4 1-7-1-6-5 2-7 11-10 18-8z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 12l6-6M38 12l7 1M23 36l3 7M17 37l-1 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="33" cy="15" r="1.8" fill="currentColor"/></symbol>
+<symbol id="i-tag" viewBox="0 0 48 48"><path d="M6 8h18l18 18-16 16L8 24z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="14" cy="15" r="3" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="26" y="33" font-size="15" font-weight="800" text-anchor="middle" fill="currentColor" font-family="system-ui,sans-serif">₹</text></symbol>
+<symbol id="i-glass" viewBox="0 0 48 48"><path d="M12 4h24M12 44h24M14 4c0 12 20 12 20 20S14 32 14 44M34 4c0 12-20 12-20 20s20 8 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M18 40c2-4 10-4 12 0z" fill="currentColor"/></symbol>
+<symbol id="i-tools" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-ribbon" viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 18 C80 18 100 6 200 6 S320 18 400 18" fill="none" stroke="#183777" stroke-width="4"/><path d="M0 22 C90 22 110 10 200 10 S330 22 400 22" fill="none" stroke="#1E4489" stroke-width="2"/><path d="M0 12 C70 12 120 2 210 2 S330 12 400 12" fill="none" stroke="#EE6602" stroke-width="3"/></symbol>
+</defs></svg>
+<header class="top">
+<div class="top-in">
+<img class="logo" src="assets/logo-stp.svg" alt="STP Aquaculture" width="96" height="58">
+<div class="mini" id="mini" aria-hidden="true"><i class="dot"></i><small id="miniL"></small><b id="miniPct"></b></div>
+<button type="button" class="tb lb" id="langBtn" aria-label="EN · हि · తె · Language · भाषा · భాష"><span lang="en" class="on">EN</span><i aria-hidden="true"> · </i><span lang="hi">हि</span><i aria-hidden="true"> · </i><span lang="te">తె</span></button>
+<button type="button" class="tb aa" id="aaBtn" aria-label="Bigger text">Aa</button>
+</div>
+<svg class="ribbon" aria-hidden="true"><use href="#i-ribbon"/></svg>
+</header>
+<main class="wrap">
+<section class="view" id="vIntro" hidden>
+<div class="card hero ex" id="exCard" aria-labelledby="exH">
+<p class="exflag" id="exFlag"></p>
+<h1 id="exH"></h1>
+<div class="verdict"><span class="lamp"></span><span id="exLight"></span></div>
+<div class="big" id="exBig"></div>
+<p class="sub" id="exSub"></p>
+<p class="say" id="exSay"></p>
+<ul class="lines" id="exLines"></ul>
+<p class="note exasm" id="exAsm"></p>
+</div>
+<button type="button" class="btn go start" id="startBtn"></button>
+<div class="does" id="doesBox"></div>
+</section>
+<section class="view" id="vFlow" hidden>
+<nav class="chips" id="chips"></nav>
+<div class="banner" id="banner" hidden></div>
+<section class="card step" id="step1" aria-labelledby="s1H"><h2 id="s1H"></h2><div class="steps" id="s1"></div></section>
+<section class="card step" id="step2" aria-labelledby="s2H" hidden><h2 id="s2H"></h2><div class="steps" id="s2"></div></section>
+<section class="card step" id="step3" aria-labelledby="s3H" hidden><h2 id="s3H"></h2><div class="steps" id="s3"></div></section>
+<section class="card step" id="step4" aria-labelledby="s4H" hidden><h2 id="s4H"></h2><div id="s4"></div></section>
+</section>
+<section class="view" id="vResult" hidden>
+<div class="col-a">
+<section class="card hero" id="hero" aria-labelledby="resH">
+<div class="stale" id="staleBar" hidden><span id="staleTxt"></span><button type="button" class="btn go" id="recalcBtn"></button></div>
+<div class="hero-in" id="heroIn">
+<h1 id="resH" tabindex="-1"></h1>
+<p class="when" id="resWhen"></p>
+<div class="verdict"><span class="lamp" id="lamp"></span><span id="lightName"></span></div>
+<div class="big" id="bigPct"></div>
+<p class="sub" id="resSub"></p>
+<p class="say" id="say"></p>
+<p class="op-high" id="opHigh" hidden></p>
+<p class="terms-note" id="termsNote" hidden></p>
+<ul class="lines" id="resLines"></ul>
+<p class="hold" id="holdLine"></p>
+</div>
+</section>
+<nav class="acts" id="acts">
+<button type="button" class="btn wa" id="waBtn"><svg><use href="#i-wa"/></svg><span></span></button>
+<button type="button" class="btn" id="imgBtn"><svg><use href="#i-img"/></svg><span></span></button>
+<button type="button" class="btn" id="pdfBtn"><svg><use href="#i-doc"/></svg><span></span></button>
+<button type="button" class="btn" id="docBtn"><svg><use href="#i-doc"/></svg><span></span></button>
+</nav>
+<div class="acts2">
+<button type="button" class="btn" id="editBtn"><svg><use href="#i-edit"/></svg><span></span></button>
+<button type="button" class="btn" id="toolsBtn" aria-expanded="false" aria-controls="tools"><svg><use href="#i-tools"/></svg><span></span></button>
+</div>
+<section class="card tools" id="tools" hidden>
+<h2 id="toolsH"></h2>
+<div class="tool-list" id="toolList"></div>
+<div id="toolPane"></div>
+</section>
+</div>
+<div class="col-b">
+<details class="card det" id="cmp"><summary id="cmpH"></summary><div class="score" id="score"></div></details>
+<details class="card det" id="whyBox"><summary id="whyH"></summary><div class="why" id="why"></div></details>
+<details class="card det" id="ceil"><summary id="ceilH"></summary>
+<svg class="gauge" id="gauge" viewBox="0 0 340 92" role="img"></svg>
+<p id="ceilGreen"></p><p id="ceilYellow"></p><p id="fcrMaxLine"></p><p class="pill" id="fcrValue"></p>
+<div class="levers" id="levers" hidden></div><p class="note" id="edu"></p>
+</details>
+<details class="card det" id="stress"><summary id="stressH"></summary><div class="seg" id="stressSeg" role="group"></div><div class="stress-out" id="stressOut"></div></details>
+<details class="card det" id="wafBox"><summary id="wafH"></summary><div class="waffle"><p class="note" id="wafHow"></p><div class="grids" id="grids"></div><div class="legend" id="legend"></div></div></details>
+<details class="card det" id="kpi"><summary id="kpiH"></summary><div class="score" id="kpiScore"></div><p class="note" id="kpiNote"></p></details>
+</div>
+</section>
+<div class="tail">
+<details class="card method" id="method"><summary id="methodH"></summary><ol id="methodList"></ol></details>
+<div id="infoBox"></div>
+<p class="teamrow"><button type="button" class="teamlnk" id="teamBtn"></button></p>
+<p class="disc" id="disc"></p>
+<footer class="foot" id="foot"></footer>
+</div>
+</main>
+<nav class="bar" id="bar" hidden>
+<button type="button" class="btn" id="backBtn"><span></span></button>
+<button type="button" class="btn go" id="nextBtn"><span></span></button>
+</nav>
+<div class="dlg-back" id="warn" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="warnH">
+<h2 id="warnH"></h2><ul id="warnList"></ul>
+<div class="dlg-btns"><button type="button" class="btn" id="warnChange"></button><button type="button" class="btn go" id="warnGo"></button></div>
+</div></div>
+<div class="busy" id="busy" hidden><div class="busy-in" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#i-glass"/></svg><b id="busyTxt"></b></div></div>
+<div class="tip" id="tip" role="dialog" aria-modal="false" hidden>
+<b id="tipH"></b><p id="tipP"></p><button type="button" class="btn" id="tipX"></button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="engine/farm.js"></script>
+<script src="i18n/en.js"></script>
+<script src="share.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
