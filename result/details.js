@@ -6,6 +6,8 @@ var T=function(){return A.text();},esc=function(s){return A.esc(s);},fill=functi
 var num=function(v,dp){return A.num(v,dp);},money=function(v,dp){return A.money(v,dp);},big=function(v){return A.moneyBig(v);},pct=function(v){return A.pct(v);};
 var termBtn=function(k,s){return A.termBtn(k,s);};
 var CK='<svg aria-hidden="true"><use href="#i-check"/></svg>',ACRE_HA=F.acreToHa(1),lastS=null;
+var defs=document.querySelector('svg defs');
+if(defs&&!document.getElementById('i-check'))defs.insertAdjacentHTML('beforeend','<symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.5l2.6 2.6L14.2 7.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>');
 function draw(x,v){
 if(!$('score'))return;
 var r=x.r,s=r.stp,c=r.cmp;

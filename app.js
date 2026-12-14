@@ -4,7 +4,7 @@ var F=window.STPFarm,TX=window.STPText,SH=window.STPShare;
 var KEY='stp-fv-public-v3';
 var $=function(id){return document.getElementById(id);};
 var clone=function(o){return JSON.parse(JSON.stringify(o));};
-var BUILD={"v":"1.2.5","date":"2026-12-14"};
+var BUILD={"v":"1.2.6","date":"2026-12-14"};
 var FEEDBACK={"to":"917719356838","target":"public"};
 var EXAMPLE={
 acres:2,ponds:2,type:'earthen',months:12,
@@ -555,12 +555,21 @@ Object.keys(TOOL_FILES).forEach(function(q){var el=$(TOOL_FILES[q][2]);if(el)el.
 function loadErr(file,netText){return location.protocol==='file:'?T().repErrFile.replace('{f}',file):netText;}
 function lazy(files,g,quiet,then){
 var done=function(){if(then)then();else if(!quiet)window[g].open(window.STPApp);};
-withMore(S.lang,function(){
+withMore(S.lang,function(){withCss(function(){
 if(window[g]){done();return;}
 (function next(i){
 script(files[i],function(){if(i+1<files.length)next(i+1);else done();},function(){if(!quiet)toast(loadErr(files[i],files[i].indexOf('report/')===0?T().repErr:T().netErr));});
 })(0);
-});
+});});
+}
+var CSSQ=document.querySelector('link[href="more.css"]')?1:0;
+function withCss(then){
+if(CSSQ===1){then();return;}
+if(CSSQ){CSSQ.push(then);return;}
+CSSQ=[then];
+var l=document.createElement('link'),end=function(ok){var q=CSSQ;CSSQ=ok?1:0;if(!ok)l.remove();q.forEach(function(f){f();});};
+l.rel='stylesheet';l.href='more.css';l.onload=function(){end(1);};l.onerror=function(){end(0);};
+document.head.appendChild(l);
 }
 function script(src,ok,bad){
 var sc=document.createElement('script');sc.src=src;
@@ -610,7 +619,7 @@ var go0=function(){
 buildStatic();show(view);
 lazy(['info/ui.js'],'STPInfo',1);
 lazy(['result/details.js'],'STPDetails',1);
-try{if(JSON.parse(localStorage.getItem('stp-fv-team-v1'))){var tm=document.createElement('script');tm.src='team/ui.js';document.head.appendChild(tm);}}catch(e){}
+try{if(JSON.parse(localStorage.getItem('stp-fv-team-v1')))withCss(function(){var tm=document.createElement('script');tm.src='team/ui.js';document.head.appendChild(tm);});}catch(e){}
 document.documentElement.classList.add('ready');
 document.addEventListener('input',onInput);
 document.addEventListener('change',onChange);
