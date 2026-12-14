@@ -4,7 +4,7 @@ var F=window.STPFarm,TX=window.STPText,SH=window.STPShare;
 var KEY='stp-fv-public-v3';
 var $=function(id){return document.getElementById(id);};
 var clone=function(o){return JSON.parse(JSON.stringify(o));};
-var BUILD={"v":"1.2.4","date":"2026-12-14"};
+var BUILD={"v":"1.2.5","date":"2026-12-14"};
 var FEEDBACK={"to":"917719356838","target":"public"};
 var EXAMPLE={
 acres:2,ponds:2,type:'earthen',months:12,
@@ -638,7 +638,7 @@ farm:function(){return engine(S.calc?S.calc.v:EXAMPLE).farm;},calcOrEx:calcOrEx,
 engine:engine,compute:compute,shared:shared,tagOf:tagOf,example:function(){return clone(EXAMPLE);},exMarked:exMarked,
 shareLink:shareLink,shareText:shareText,imageModel:imageModel,opHigh:opHigh,
 inLang:function(l,f){var k=S.lang;if(l==='en'||TX[l])S.lang=l;try{return f();}finally{S.lang=k;}},
-noteText:noteText,hook:function(r,v){return window.STPPriceHook?window.STPPriceHook(r,v):null;},sayText:sayText,holdsText:holdsText,lowFarm:lowFarm,yearText:yearText,noteText:noteText,
+noteText:noteText,hook:function(r,v){return window.STPPriceHook?window.STPPriceHook(r,v):null;},sayText:sayText,holdsText:holdsText,lowFarm:lowFarm,yearText:yearText,
 priceTxt:priceTxt,pondsTxt:pondsTxt,rangeTxt:rangeTxt,termsDiffer:termsDiffer,termsTxt:termsTxt,save:save,esc:esc,fill:fill,termBtn:termBtn,
 money:money,moneyBig:moneyBig,moneyRange:moneyRange,num:num,pct:pct,text:T,render:function(){syncD();show(view);},build:BUILD,
 feedback:typeof FEEDBACK==='object'?FEEDBACK:{to:'',target:'public'},
