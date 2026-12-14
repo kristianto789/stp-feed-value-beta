@@ -1,4 +1,4 @@
-var VERSION = 'stp-fv-public-cf600c0769';
+var VERSION = 'stp-fv-public-9214cb02af';
 var FILES = ["./","app.css","app.js","assets/icon-180.png","assets/icon-192.png","assets/icon-512.png","assets/icon-maskable-512.png","assets/logo-stp.svg","engine/farm.js","i18n/en.js","index.html","manifest.webmanifest","share.js"];
 var LAZY = ["assets/logo-stp.png","engine/cashPlan.js","engine/feed-leaflet.js","engine/feedPlan.js","engine/harvestTiming.js","feedcash/ui.js","harvest/ui.js","i18n/hi-more.js","i18n/hi.js","i18n/te-more.js","i18n/te.js","info/ui.js","report/brand.json","report/core.js","report/docx.js","report/files.js","report/fonts/NotoSans-Bold-report.ttf","report/fonts/NotoSans-Regular-report.ttf","report/fonts/OFL.txt","report/pdf.js","report/print.js","report/vendor/qrcodegen.js","result/details.js","team/ui.js"];
 var LATER = ["share/image.js"];

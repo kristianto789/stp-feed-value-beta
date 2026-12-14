@@ -82,7 +82,8 @@ b.hidden=!on;b.textContent=t.fb.title;
 function goFb(){
 var el=$('fbBox');if(!el)return;
 FB.open=el.open=true;
-el.scrollIntoView({behavior:'smooth',block:'start'});
+var top=document.querySelector('.top');
+window.scrollTo({top:el.getBoundingClientRect().top+(window.scrollY||0)-(top?top.offsetHeight:0)-8,behavior:'smooth'});
 var s=el.querySelector('summary');if(s)s.focus({preventScroll:true});
 }
 var LANGS=[['en','English'],['hi','हिन्दी (Hindi)'],['te','తెలుగు (Telugu)']];
