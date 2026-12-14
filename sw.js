@@ -22,7 +22,7 @@ if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.ori
 var nav = e.request.mode === 'navigate';
 e.respondWith(caches.open(VERSION).then(function (c) {
 return c.match(e.request, { ignoreSearch: true }).then(function (hit) {
-var ask = hit || !nav ? new Request(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }) : e.request;
+var ask = hit || !nav ? new Request(e.request.url, { cache: 'no-cache' }) : e.request;
 var net = fetch(ask).then(function (res) { if (res && res.ok && !res.redirected) c.put(e.request, res.clone()); return res; }).catch(function () { return hit || (nav ? c.match('./') : Response.error()); });
 return hit || net;
 });
